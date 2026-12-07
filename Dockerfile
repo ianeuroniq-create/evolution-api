@@ -28,6 +28,13 @@ RUN node /opt/klozzer/patch-chamadas.mjs /evolution/node_modules/baileys
 COPY ./Docker/klozzer/patch-status-ack.mjs /opt/klozzer/patch-status-ack.mjs
 RUN node /opt/klozzer/patch-status-ack.mjs /evolution/node_modules/baileys
 
+# Klozzer: no PAREAMENTO, pede o historico completo LIMITADO por dias e tamanho
+# (fullSyncDaysLimit/fullSyncSizeMbLimit do WAProto). Liga com
+# KLOZZER_HISTORICO_DIAS (0 ou ausente = como era) e KLOZZER_HISTORICO_MB (padrao
+# 200). O build FALHA se a Baileys nao for a 7.0.0-rc.9 ou se ancora nao bater.
+COPY ./Docker/klozzer/patch-historico-dias.mjs /opt/klozzer/patch-historico-dias.mjs
+RUN node /opt/klozzer/patch-historico-dias.mjs /evolution/node_modules/baileys
+
 COPY ./src ./src
 COPY ./public ./public
 COPY ./prisma ./prisma
